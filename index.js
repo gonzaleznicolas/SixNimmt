@@ -3,8 +3,8 @@
 let express = require('express');
 let app = express();
 let http = require('http').Server(app);
-const dotenv = require('dotenv');
-dotenv.config();
+// Load .env if present (local dev); in production the variables come from the environment.
+try { process.loadEnvFile(); } catch { /* no .env file */ }
 const DbManager = require('./js/dbManager.js');
 require('./js/setupController.js')(require('socket.io')(http));
 
@@ -80,7 +80,6 @@ app.get('/gameLogPage', function(req, res, next){
 	}
 });
 
-// Listen to the App Engine-specified port, or 5000 otherwise
 const PORT = process.env.NIMMT_PORT || 5000;
 http.listen(PORT, function() {
 	console.log(`Server listening on port ${PORT}...`);
